@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Михаил и Валерия — Приглашение на свадьбу 27.02.2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #FAF7F2;
+    --ivory-card: #F3EFE6;
+    --sage: #8FA189;
+    --sage-light: #B8C4B2;
+    --olive: #63735A;
+    --khaki: #4A5442;
+    --choco: #5C4033;
+    --choco-light: #8A6B5C;
+    --text: #3E4539;
+    --gold: #C6A972;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--ivory);
+    background-image:
+      radial-gradient(at 15% 15%, rgba(143, 161, 137, 0.14) 0px, transparent 50%),
+      radial-gradient(at 85% 35%, rgba(92, 64, 51, 0.08) 0px, transparent 50%),
+      radial-gradient(at 20% 75%, rgba(143, 161, 137, 0.12) 0px, transparent 55%),
+      radial-gradient(at 80% 90%, rgba(198, 169, 114, 0.12) 0px, transparent 50%);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  .script {
+    font-family: 'Bad Script', cursive;
+    font-weight: 400;
+  }
+
+  .serif {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* ПЕРВЫЙ ЭКРАН С КОНВЕРТОМ */
+  .hidden-check {
+    position: fixed;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #envelope-screen {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 25%, rgba(168, 182, 160, 0.55) 0%, transparent 55%),
+      radial-gradient(ellipse at 75% 80%, rgba(74, 84, 66, 0.7) 0%, transparent 60%),
+      linear-gradient(135deg, #6E7E64 0%, #4E5B45 50%, #3E4937 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+    transition: opacity 0.9s ease 1s, visibility 0.9s ease 1s;
+  }
+
+  #envelope-screen::before {
+    content: '';
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(250, 247, 242, 0.25);
+    border-radius: 16px;
+    pointer-events: none;
+  }
+
+  #open-toggle:checked + #envelope-screen {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .envelope-hint {
+    font-size: 11px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: rgba(250, 247, 242, 0.88);
+    margin-bottom: 30px;
+    text-align: center;
+    animation: pulse 2.2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.65; }
+    50% { opacity: 1; }
+  }
+
+  .envelope-wrapper {
+    display: block;
+    position: relative;
+    width: 340px;
+    height: 225px;
+    background: #E8E1D3;
+    border-radius: 8px;
+    box-shadow: 0 28px 60px rgba(24, 30, 20, 0.45);
+    cursor: pointer;
+    perspective: 1200px;
+    transition: transform 0.35s ease;
+  }
+
+  .envelope-wrapper:hover {
+    transform: translateY(-5px);
+  }
+
+  .letter-preview {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 12px;
+    height: 198px;
+    background: var(--ivory);
+    border: 1px solid rgba(198, 169, 114, 0.4);
+    border-radius: 6px;
+    padding: 20px 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.8s cubic-bezier(0.34, 1.36, 0.64, 1) 0.25s;
+  }
+
+  .letter-preview .sub {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 6px;
+  }
+
+  .letter-preview h3 {
+    font-family: 'Bad Script', cursive;
+    font-size: 25px;
+    font-weight: 400;
+    color: var(--choco);
+    margin-bottom: 6px;
+  }
+
+  .letter-preview .dt {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: var(--olive);
+  }
+
+  .envelope-pocket {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .envelope-pocket::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #F5F1E8 0%, #E7DFD0 100%);
+    clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .envelope-pocket::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #DFD6C5 0%, #EDE7DB 100%);
+    clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    border-top: 1px solid rgba(198, 169, 114, 0.35);
+  }
+
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 132px;
+    background: linear-gradient(180deg, #EFE9DD 0%, #E2D9C8 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.65s ease;
+    z-index: 4;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .wax-seal {
+    position: absolute;
+    top: 96px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 62px;
+    height: 62px;
+    background: radial-gradient(circle at 32% 28%, #A3B49B 0%, #788B70 65%, #5E7056 100%);
+    border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      0 6px 16px rgba(42, 50, 38, 0.38),
+      inset 0 2px 4px rgba(255, 255, 255, 0.35),
+      inset 0 -3px 6px rgba(38, 46, 34, 0.35);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .wax-seal::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(250, 247, 242, 0.45);
+    border-radius: 50%;
+  }
+
+  .wax-seal span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ivory);
+    letter-spacing: 1px;
+  }
+
+  #open-toggle:checked + #envelope-screen .wax-seal {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.7);
+  }
+
+  #open-toggle:checked + #envelope-screen .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+  }
+
+  #open-toggle:checked + #envelope-screen .letter-preview {
+    transform: translateY(-105px);
+  }
+
+  /* ОСНОВНОЙ КОНТЕНТ */
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 56px 20px 80px;
+  }
+
+  section {
+    margin-bottom: 72px;
+    text-align: center;
+  }
+
+  .title-block {
+    margin-bottom: 26px;
+  }
+
+  .title-script {
+    font-family: 'Bad Script', cursive;
+    font-size: 40px;
+    line-height: 1.1;
+    color: var(--olive);
+    display: block;
+    margin-bottom: -6px;
+  }
+
+  .title-caps {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    letter-spacing: 4.5px;
+    text-transform: uppercase;
+    color: var(--choco);
+    font-weight: 500;
+  }
+
+  /* ШАПКА */
+  .hero {
+    padding: 46px 24px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(143, 161, 137, 0.28);
+    border-radius: 28px;
+    box-shadow: 0 12px 35px rgba(74, 84, 66, 0.05);
+  }
+
+  .hero-top {
+    font-size: 11px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-family: 'Bad Script', cursive;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--choco);
+    margin-bottom: 14px;
+  }
+
+  .hero h1 .amp {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 38px;
+    color: var(--sage);
+    margin: 0 6px;
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    color: var(--text);
+    max-width: 440px;
+    margin: 0 auto 22px;
+  }
+
+  .hero-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    letter-spacing: 5px;
+    color: var(--olive);
+    font-weight: 500;
+  }
+
+  /* ПРИВЕТСТВИЕ И ДВЕ ДАТЫ */
+  .intro-text {
+    font-size: 14.5px;
+    color: var(--text);
+    max-width: 520px;
+    margin: 0 auto 28px;
+  }
+
+  .dates-card {
+    background: var(--ivory-card);
+    border: 1px solid rgba(143, 161, 137, 0.35);
+    border-radius: 22px;
+    padding: 28px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .date-col {
+    flex: 1;
+  }
+
+  .date-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--choco);
+    margin-bottom: 4px;
+  }
+
+  .date-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--olive);
+    line-height: 1.4;
+  }
+
+  .date-amp {
+    font-family: 'Bad Script', cursive;
+    font-size: 30px;
+    color: var(--sage);
+    padding: 0 4px;
+  }
+
+  .story-p {
+    font-size: 14.5px;
+    color: var(--text);
+    max-width: 520px;
+    margin: 0 auto 16px;
+  }
+
+  /* КАЛЕНДАРЬ */
+  .calendar-box {
+    max-width: 380px;
+    margin: 34px auto 0;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(143, 161, 137, 0.3);
+    border-radius: 24px;
+    padding: 28px 22px;
+  }
+
+  .cal-month {
+    font-family: 'Bad Script', cursive;
+    font-size: 32px;
+    color: var(--choco);
+    margin-bottom: 16px;
+  }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    align-items: center;
+    justify-items: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+  }
+
+  .cal-head {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 6px;
+  }
+
+  .cal-day {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+  }
+
+  .cal-day.active {
+    border: 1.5px solid var(--choco);
+    background: rgba(92, 64, 51, 0.08);
+    border-radius: 50%;
+    font-weight: 600;
+    color: var(--choco);
+  }
+
+  .cal-note {
+    margin-top: 16px;
+    font-family: 'Bad Script', cursive;
+    font-size: 21px;
+    color: var(--olive);
+  }
+
+  /* МЕСТО ПРОВЕДЕНИЯ */
+  .venue-card {
+    background: var(--ivory-card);
+    border: 1px solid rgba(143, 161, 137, 0.35);
+    border-radius: 26px;
+    padding: 36px 24px;
+  }
+
+  .venue-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 8px;
+  }
+
+  .venue-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--choco);
+    margin-bottom: 10px;
+  }
+
+  .venue-address {
+    font-size: 14px;
+    color: var(--text);
+    max-width: 440px;
+    margin: 0 auto 22px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 13px 30px;
+    background: var(--olive);
+    color: var(--ivory);
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  .btn:hover {
+    background: var(--choco);
+    transform: translateY(-1px);
+  }
+
+  .transfer-note {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px dashed rgba(143, 161, 137, 0.45);
+    font-size: 13px;
+    color: var(--choco-light);
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.65;
+  }
+
+  /* ПЛАН МЕРОПРИЯТИЯ (S-КРИВАЯ НА 4 ЭТАПА КАК НА ФОТО) */
+  .timeline-curve-wrap {
+    position: relative;
+    max-width: 520px;
+    height: 610px;
+    margin: 18px auto 0;
+  }
+
+  .timeline-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .curve-step {
+    position: absolute;
+    width: 46%;
+  }
+
+  .curve-step.right {
+    right: 2%;
+    text-align: right;
+  }
+
+  .curve-step.left {
+    left: 2%;
+    text-align: left;
+  }
+
+  .step-1 { top: 6px; }
+  .step-2 { top: 158px; }
+  .curve-step.step-3 { top: 310px; }
+  .step-4 { top: 462px; }
+
+  .curve-title {
+    font-family: 'Bad Script', cursive;
+    font-size: 27px;
+    line-height: 1.2;
+    color: var(--olive);
+    margin-bottom: 4px;
+  }
+
+  .curve-desc {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .curve-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 21px;
+    color: var(--choco);
+    letter-spacing: 1px;
+  }
+
+  /* ДРЕСС-КОД */
+  .dress-intro {
+    font-size: 14px;
+    max-width: 480px;
+    margin: 0 auto 28px;
+  }
+
+  .palette-row {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 92px;
+  }
+
+  .swatch-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2.5px solid #FFFFFF;
+    box-shadow: 0 5px 14px rgba(62, 69, 57, 0.12);
+  }
+
+  .swatch-name {
+    font-size: 11.5px;
+    color: var(--choco);
+    line-height: 1.3;
+  }
+
+  .outfits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    text-align: left;
+  }
+
+  .outfit-card {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(143, 161, 137, 0.3);
+    border-radius: 20px;
+    padding: 22px 18px;
+  }
+
+  .outfit-card h4 {
+    font-family: 'Bad Script', cursive;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--olive);
+    margin-bottom: 6px;
+  }
+
+  .outfit-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  /* АНКЕТА ГОСТЯ */
+  .rsvp-card {
+    background: var(--ivory-card);
+    border: 1px solid rgba(143, 161, 137, 0.35);
+    border-radius: 26px;
+    padding: 38px 26px;
+    text-align: left;
+  }
+
+  .rsvp-sub {
+    text-align: center;
+    font-size: 13px;
+    color: var(--choco-light);
+    margin: -14px auto 26px;
+    max-width: 420px;
+  }
+
+  .field {
+    margin-bottom: 20px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--choco);
+    margin-bottom: 8px;
+  }
+
+  .input-text {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid rgba(143, 161, 137, 0.45);
+    border-radius: 12px;
+    background: var(--ivory);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .input-text:focus {
+    outline: none;
+    border-color: var(--olive);
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--text);
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+
+  .check-item input {
+    accent-color: var(--olive);
+    width: 16px;
+    height: 16px;
+  }
+
+  .rsvp-btn-wrap {
+    text-align: center;
+    margin-top: 26px;
+  }
+
+  footer {
+    text-align: center;
+    padding-top: 10px;
+    color: var(--olive);
+  }
+
+  footer .f-names {
+    font-family: 'Bad Script', cursive;
+    font-size: 28px;
+    color: var(--choco);
+    margin-bottom: 4px;
+  }
+
+  footer .f-dates {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  @media (max-width: 520px) {
+    .envelope-wrapper { width: 300px; height: 200px; }
+    .hero h1 { font-size: 40px; }
+    .dates-card { flex-direction: column; gap: 10px; }
+    .outfits-grid { grid-template-columns: 1fr; }
+    .timeline-curve-wrap { max-width: 340px; height: 640px; }
+    .curve-step { width: 47%; }
+    .curve-title { font-size: 23px; }
+    .curve-desc { font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ЭКРАН 1: КОНВЕРТ -->
+  <input type="checkbox" id="open-toggle" class="hidden-check">
+  <div id="envelope-screen">
+    <p class="envelope-hint">Нажмите на конверт, чтобы открыть</p>
+    <label for="open-toggle" class="envelope-wrapper">
+      <div class="envelope-flap"></div>
+      <div class="letter-preview">
+        <span class="sub">Приглашение</span>
+        <h3>Михаил &amp; Валерия</h3>
+        <span class="dt">27 • 02 • 2027</span>
+      </div>
+      <div class="envelope-pocket"></div>
+      <div class="wax-seal"><span>М&amp;В</span></div>
+    </label>
+  </div>
+
+  <!-- ОСНОВНОЙ САЙТ -->
+  <main>
+
+    <!-- ШАПКА -->
+    <section class="hero">
+      <p class="hero-top">Приглашение на свадебный ужин</p>
+      <h1>Михаил <span class="amp">&amp;</span> Валерия</h1>
+      <p class="hero-sub">Совсем скоро наступит день, который мы хотим разделить с самыми дорогими людьми</p>
+      <div class="hero-date">27 • 02 • 2027</div>
+    </section>
+
+    <!-- ПРИВЕТСТВИЕ И ДВЕ ДАТЫ -->
+    <section>
+      <div class="title-block">
+        <span class="title-script">Дорогие</span>
+        <span class="title-caps">Родные и близкие</span>
+      </div>
+
+      <p class="intro-text">
+        В жизни каждого человека есть моменты, которые хочется прожить особенно трепетно и запомнить навсегда. Мы решили разделить наше счастье на два важных шага:
+      </p>
+
+      <div class="dates-card">
+        <div class="date-col">
+          <div class="date-num">27.01.2027</div>
+          <div class="date-label">Роспись только вдвоём</div>
+        </div>
+        <div class="date-amp">&amp;</div>
+        <div class="date-col">
+          <div class="date-num">27.02.2027</div>
+          <div class="date-label">Праздник с близкими</div>
+        </div>
+      </div>
+
+      <p class="story-p">
+        <strong>27 января 2027 года</strong> состоится наша официальная роспись — этот тихий и сокровенный момент мы хотим провести только вдвоём, разделив его друг с другом.
+      </p>
+      <p class="story-p">
+        А ровно через месяц, <strong>27 февраля 2027 года</strong>, мы собираем всех самых близких, чтобы отпраздновать рождение нашей семьи за тёплым ужином и душевными разговорами!
+      </p>
+
+      <!-- КАЛЕНДАРЬ -->
+      <div class="calendar-box">
+        <div class="cal-month">Февраль 2027</div>
+        <div class="cal-grid">
+          <span class="cal-head">Пн</span>
+          <span class="cal-head">Вт</span>
+          <span class="cal-head">Ср</span>
+          <span class="cal-head">Чт</span>
+          <span class="cal-head">Пт</span>
+          <span class="cal-head">Сб</span>
+          <span class="cal-head">Вс</span>
+
+          <span class="cal-day">1</span>
+          <span class="cal-day">2</span>
+          <span class="cal-day">3</span>
+          <span class="cal-day">4</span>
+          <span class="cal-day">5</span>
+          <span class="cal-day">6</span>
+          <span class="cal-day">7</span>
+
+          <span class="cal-day">8</span>
+          <span class="cal-day">9</span>
+          <span class="cal-day">10</span>
+          <span class="cal-day">11</span>
+          <span class="cal-day">12</span>
+          <span class="cal-day">13</span>
+          <span class="cal-day">14</span>
+
+          <span class="cal-day">15</span>
+          <span class="cal-day">16</span>
+          <span class="cal-day">17</span>
+          <span class="cal-day">18</span>
+          <span class="cal-day">19</span>
+          <span class="cal-day">20</span>
+          <span class="cal-day">21</span>
+
+          <span class="cal-day">22</span>
+          <span class="cal-day">23</span>
+          <span class="cal-day">24</span>
+          <span class="cal-day">25</span>
+          <span class="cal-day">26</span>
+          <span class="cal-day active">27</span>
+          <span class="cal-day">28</span>
+        </div>
+        <div class="cal-note">День нашего праздника с вами!</div>
+      </div>
+    </section>
+
+    <!-- МЕСТО ПРОВЕДЕНИЯ -->
+    <section>
+      <div class="title-block">
+        <span class="title-script">Место</span>
+        <span class="title-caps">Проведения</span>
+      </div>
+
+      <div class="venue-card">
+        <div class="venue-tag">Праздничный ужин • 27.02.2027</div>
+        <h3 class="venue-name">Ресторан «Сабадури»</h3>
+        <p class="venue-address">
+          Ивановская область, Тейковский район, Большеклочковское с/п (2,2 км от с. Оболсуново)
+        </p>
+        <a href="https://yandex.ru/maps/?text=Ресторан%20Сабадури" target="_blank" class="btn">Открыть карту</a>
+
+        <p class="transfer-note">
+          Обратите внимание: организованного трансфера до ресторана не будет. Пожалуйста, спланируйте маршрут заранее на личном автомобиле или такси — а если понадобится помощь с попутчиками, просто напишите нам.
+        </p>
+      </div>
+    </section>
+
+    <!-- ПЛАН МЕРОПРИЯТИЯ (КАК НА ФОТО, 4 ЭТАПА) -->
+    <section>
+      <div class="title-block">
+        <span class="title-script">План</span>
+        <span class="title-caps">Мероприятия</span>
+      </div>
+
+      <div class="timeline-curve-wrap">
+        <svg class="timeline-svg" viewBox="0 0 500 610" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M 110 25 C 330 45, 365 155, 250 220 C 135 285, 135 375, 250 435 C 365 495, 330 575, 155 595" stroke="#8FA189" stroke-width="1.4" stroke-linecap="round"/>
+          <!-- Точка 1 (15:00) -->
+          <circle cx="195" cy="40" r="5.5" fill="#63735A"/>
+          <!-- Точка 2 (15:30) -->
+          <circle cx="315" cy="182" r="5.5" fill="#63735A"/>
+          <!-- Точка 3 (16:30) -->
+          <circle cx="165" cy="332" r="5.5" fill="#63735A"/>
+          <!-- Точка 4 (23:00) -->
+          <circle cx="310" cy="495" r="5.5" fill="#63735A"/>
+        </svg>
+
+        <div class="curve-step right step-1">
+          <div class="curve-title">Сбор гостей</div>
+          <p class="curve-desc">Просим взять с собой хорошее настроение и ваши тёплые улыбки</p>
+          <div class="curve-time">15:00</div>
+        </div>
+
+        <div class="curve-step left step-2">
+          <div class="curve-title">Церемония</div>
+          <p class="curve-desc">Вы станете свидетелями самого трогательного момента этого дня</p>
+          <div class="curve-time">15:30</div>
+        </div>
+
+        <div class="curve-step right step-3">
+          <div class="curve-title">Начало банкета</div>
+          <p class="curve-desc">Тёплый праздничный ужин и душевные разговоры в кругу близких</p>
+          <div class="curve-time">16:30</div>
+        </div>
+
+        <div class="curve-step left step-4">
+          <div class="curve-title">Завершение вечера</div>
+          <p class="curve-desc">Свадебный торт, тёплые объятия и финал нашего праздника</p>
+          <div class="curve-time">23:00</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ДРЕСС-КОД -->
+    <section>
+      <div class="title-block">
+        <span class="title-script">Дресс</span>
+        <span class="title-caps">Код</span>
+      </div>
+
+      <p class="dress-intro">
+        Поддержите нас вашими улыбками и объятиями, а также красивыми нарядами в природной палитре нашего торжества:
+      </p>
+
+      <div class="palette-row">
+        <div class="swatch">
+          <div class="swatch-circle" style="background-color: #F6F1E7;"></div>
+          <span class="swatch-name">Айвори / Молочный</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-circle" style="background-color: #9CAF88;"></div>
+          <span class="swatch-name">Шалфей</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-circle" style="background-color: #6B7B58;"></div>
+          <span class="swatch-name">Олива</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-circle" style="background-color: #4E5841;"></div>
+          <span class="swatch-name">Хаки</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-circle" style="background-color: #5C4033;"></div>
+          <span class="swatch-name">Шоколад</span>
+        </div>
+      </div>
+
+      <div class="outfits-grid">
+        <div class="outfit-card">
+          <h4>Девушки</h4>
+          <p>Нежные платья и костюмы в оттенках молочного, шалфея, оливы или тёплого шоколада</p>
+        </div>
+        <div class="outfit-card">
+          <h4>Мужчины</h4>
+          <p>Классические образы в тонах хаки, оливы, шоколада или светлого айвори</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- АНКЕТА ГОСТЯ -->
+    <section>
+      <div class="title-block">
+        <span class="title-script">Анкета</span>
+        <span class="title-caps">Гостя</span>
+      </div>
+
+      <div class="rsvp-card">
+        <p class="rsvp-sub">Пожалуйста, подтвердите ваше присутствие на празднике 27 февраля до 1 февраля 2027 года</p>
+
+        <form action="https://formsubmit.co/shuvalova2028@mail.ru" method="POST">
+          <input type="hidden" name="_subject" value="Ответ гостя на свадьбу Михаила и Валерии (27.02.2027)">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+
+          <div class="field">
+            <label class="field-label">Ваше имя и фамилия (или имена, если вы будете парой)</label>
+            <input type="text" name="Имя_гостя" class="input-text" placeholder="Например: Алексей и Елена Смирновы" required>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Сможете ли вы разделить с нами этот вечер 27 февраля?</label>
+            <label class="check-item">
+              <input type="radio" name="Присутствие" value="С удовольствием приду!" required> С удовольствием приду!
+            </label>
+            <label class="check-item">
+              <input type="radio" name="Присутствие" value="К сожалению, не смогу присутствовать"> К сожалению, не смогу присутствовать
+            </label>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Предпочтения по напиткам (можно выбрать несколько)</label>
+            <label class="check-item"><input type="checkbox" name="Напитки[]" value="Игристое вино"> Игристое вино</label>
+            <label class="check-item"><input type="checkbox" name="Напитки[]" value="Белое вино"> Белое вино</label>
+            <label class="check-item"><input type="checkbox" name="Напитки[]" value="Красное вино"> Красное вино</label>
+            <label class="check-item"><input type="checkbox" name="Напитки[]" value="Крепкий алкоголь"> Крепкий алкоголь (виски / коньяк / водка)</label>
+            <label class="check-item"><input type="checkbox" name="Напитки[]" value="Только безалкогольные напитки"> Только безалкогольные напитки</label>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Есть ли у вас аллергия или особые пожелания по еде?</label>
+            <input type="text" name="Пожелания_по_еде" class="input-text" placeholder="Например: не ем рыбу / без особенностей">
+          </div>
+
+          <div class="rsvp-btn-wrap">
+            <button type="submit" class="btn">Отправить ответ</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="f-names">С любовью, Михаил и Валерия</div>
+      <div class="f-dates">Роспись 27.01.2027 • Праздник с близкими 27.02.2027</div>
+    </footer>
+
+  </main>
+
+</body>
+</html>
